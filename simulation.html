@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulation &amp; Sim-to-Real · Surriya Balachandar</title>
+<meta name="description" content="Surriya Balachandar, robotics simulation engineer: Isaac Sim / Isaac Lab scenes built through OpenUSD, URDF/SDF/MJCF robot descriptions, simulated sensors, physics tuning against real robots, and closed-loop policy evaluation.">
+<link rel="canonical" href="https://surriya.vercel.app/simulation">
+<meta property="og:title" content="Simulation &amp; Sim-to-Real · Surriya Balachandar">
+<meta property="og:description" content="Simulated robots that behave like the real ones: Isaac Sim, Isaac Lab, MuJoCo, Gazebo, URDF/SDF/MJCF, OpenUSD, ROS 2.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://surriya.vercel.app/simulation">
+<meta property="og:image" content="https://surriya.vercel.app/sim/img/sim-cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Illustration: robot arm with gripper on a tabletop with collision overlay and camera frustums">
+<meta property="og:site_name" content="Surriya Balachandar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simulation &amp; Sim-to-Real · Surriya Balachandar">
+<meta name="twitter:description" content="Isaac Sim, Isaac Lab, MuJoCo, Gazebo, URDF/SDF/MJCF, OpenUSD, ROS 2 — simulated robots checked against real hardware.">
+<meta name="author" content="Surriya Balachandar">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" href="/sim/img/sim-cover-800.webp" imagesrcset="/sim/img/sim-cover-800.webp 800w, /sim/img/sim-cover-1600.webp 1600w" imagesizes="(max-width: 740px) 100vw, 692px">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://surriya.vercel.app/simulation","mainEntity":{"@type":"Person","name":"Surriya Balachandar","url":"https://surriya.vercel.app/","jobTitle":"Robotics Simulation Engineer","email":"mailto:bsurriya.work@gmail.com","affiliation":"École Centrale de Nantes","sameAs":["https://github.com/Surriya1010","https://www.linkedin.com/in/b-surriya/"],"knowsAbout":["NVIDIA Isaac Sim","Isaac Lab","MuJoCo","Gazebo","URDF","SDF","MJCF","OpenUSD","ROS 2","sim-to-real","physics calibration","sensor simulation","Python","C++"]}}</script>
+<style>
+.nav a[aria-current]{color:var(--lime)}
+.ev{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+.ev td,.ev th{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+.ev th{font:500 12px "JetBrains Mono",monospace;color:#8d95a3;text-transform:uppercase;letter-spacing:.04em}
+.ev td:first-child{color:#c6f432;font-weight:600;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:10px;font:500 13px "JetBrains Mono",monospace;color:#5ad1ff}
+.tbl-wrap{overflow-x:auto}
+.illus{font:12px "JetBrains Mono",monospace;color:#5d6673;margin:-8px 0 18px}
+@media (max-width:640px){.ev,.ev tbody{display:block;width:100%;min-width:0}.ev thead{display:none}.ev tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.ev td{display:block;border:0;padding:2px 0}.ev td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><i></i>Surriya Balachandar</a>
+  <nav aria-label="Main"><a href="/#work" class="hide-sm">work</a><a href="/simulation" aria-current="page">simulation</a><a href="/blog">blog</a><a href="/#contact">contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="post-head">
+  <span class="kicker">// SIMULATION · SIM-TO-REAL · ROBOT MODELLING</span>
+  <h1>Simulated robots that behave like the real ones.</h1>
+  <p class="dek">I'm a robotics engineer (M.Sc. Advanced Robotics, École Centrale de Nantes). I build robots and scenes in Isaac Sim, Isaac Lab, MuJoCo and Gazebo, write the robot descriptions they run on, set up the simulated sensors, and tune the physics until the simulation matches what the real robot does.</p>
+  <div class="meta"><span>Remote · 20–30 h/week</span><span>·</span><span>CET, European or US hours</span><span>·</span><span>Linux + NVIDIA RTX GPU</span></div>
+</div>
+<picture>
+  <source type="image/webp" srcset="/sim/img/sim-cover-800.webp 800w, /sim/img/sim-cover-1600.webp 1600w" sizes="(max-width: 740px) 100vw, 692px">
+  <img class="cover" fetchpriority="high" decoding="async" src="/sim/img/sim-cover.jpg" srcset="/sim/img/sim-cover-sm.jpg 800w, /sim/img/sim-cover.jpg 1600w" sizes="(max-width: 740px) 100vw, 692px" alt="Illustration: a robot arm with a gripper on a tabletop, with collision-geometry overlay and two camera frustums" width="1600" height="900">
+</picture>
+<p class="illus">Illustration</p>
+
+<article>
+<div class="tldr"><b>At a glance</b><ul>
+  <li><strong>Platforms:</strong> NVIDIA Isaac Sim, Isaac Lab, MuJoCo, Gazebo; ROS 2 Humble/Jazzy bridges.</li>
+  <li><strong>Robot descriptions:</strong> URDF/xacro and SDF written from scratch and edited; MuJoCo MJCF edited; OpenUSD stages composed from Python.</li>
+  <li><strong>Physics:</strong> simulation parameters tuned against observed real-robot behaviour.</li>
+  <li><strong>Real hardware behind it:</strong> a 6-DOF arm, an autonomous wheelchair, a mixed mobile-robot fleet and a magnetic imaging sensor.</li>
+</ul></div>
+
+<h2>What I can show you</h2>
+<div class="tbl-wrap"><table class="ev">
+<thead><tr><th scope="col">Capability</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><td>Scene building in Isaac Sim</td><td>UR10e + Robotiq 2F-85 tabletop scene, composed through the OpenUSD Python API (below)</td></tr>
+<tr><td>Sensor simulation</td><td>Front and wrist RGB cameras with set pose and focal length, streamed to ROS 2 with <code>camera_info</code></td></tr>
+<tr><td>Robot modelling</td><td>URDF/xacro and SDF (written and edited), MJCF (edited): links, joints, limits, inertial and collision properties</td></tr>
+<tr><td>Physics calibration</td><td>Simulation physics tuned to match a real robot's behaviour</td></tr>
+<tr><td>Closed-loop evaluation</td><td>NVIDIA GR00T N1 running closed-loop on GR1-T2 humanoid tasks in Isaac Lab 3.0 (<a href="/blog/gr00t-isaac-lab">write-up</a>, <a href="https://github.com/Surriya1010/gr00t-isaaclab" target="_blank" rel="noopener">code</a>)</td></tr>
+<tr><td>RL in simulation</td><td>PPO training for the Pollen Robotics Microduck in Isaac Sim on an NVIDIA L40S</td></tr>
+<tr><td>Control</td><td>PID and closed-loop feedback control on several robots; Franka differential IK and operational-space control in Isaac Lab (coursework)</td></tr>
+<tr><td>Real-world testing</td><td>Accept/reject criteria for 100+ real SO-100 episodes; fleet coordination tested on hardware (~30% task-effectiveness gain)</td></tr>
+</tbody></table></div>
+
+<h2>Featured: UR10e + Robotiq 2F-85 scene with a ROS 2 bridge</h2>
+<p>A tabletop manipulation cell in Isaac Sim, built in Python against the OpenUSD API rather than clicked together in the GUI, so it is reproducible and diff-able.</p>
+<ul>
+  <li><strong>Units first.</strong> The stage is set to metres before anything is added. A cm/m mismatch (<code>metersPerUnit</code>) is the most common way a simulated robot silently goes wrong.</li>
+  <li><strong>Physics on purpose.</strong> A physics scene with explicit gravity; each object gets a rigid body, collision geometry and an assigned mass, rather than relying on defaults.</li>
+  <li><strong>Two simulated cameras.</strong> A front camera and a wrist camera, each with its own pose and focal length, published as <code>/camera/{front,wrist}/image_raw</code> plus <code>camera_info</code>.</li>
+  <li><strong>ROS 2 bridge via OmniGraph.</strong> Publishes <code>/joint_states</code> and <code>/clock</code>; accepts position, velocity or effort commands on <code>/joint_command</code>. It runs on its own ROS domain, so it can sit beside a second simulation without crosstalk.</li>
+</ul>
+<pre tabindex="0"><code># every object gets explicit physics, not defaults
+def box(path, size, pos, color, dynamic=False, mass=0.1):
+    cube = UsdGeom.Cube.Define(stage, path)
+    ...
+    UsdPhysics.CollisionAPI.Apply(cube.GetPrim())
+    if dynamic:
+        UsdPhysics.RigidBodyAPI.Apply(cube.GetPrim())
+        UsdPhysics.MassAPI.Apply(cube.GetPrim()).GetMassAttr().Set(mass)</code></pre>
+
+<h2>How I check a simulation against reality</h2>
+<ol class="steps">
+  <li><strong>Units, frames and scale.</strong> Confirm metres, axis convention and origins before tuning anything else.</li>
+  <li><strong>Geometry and inertia.</strong> Mass and inertia from measurement or CAD; a simple collision shape kept separate from the visual mesh.</li>
+  <li><strong>One parameter per test.</strong> Isolate what you are fitting, e.g. a push or slide test for friction, a free swing for joint damping, and change one value at a time.</li>
+  <li><strong>Same input, sim and real.</strong> Replay the same command in both, log both, and compare against a tolerance agreed in advance.</li>
+  <li><strong>Sensing gap or dynamics gap?</strong> When they disagree, decide first whether the difference is in what the robot sees or in how it moves. On the SO-100 arm I split rollout failures the same way, into perception errors and trajectory errors.</li>
+  <li><strong>Write it down.</strong> Assumptions, tolerances and results go in a short document someone else can rerun.</li>
+</ol>
+
+<h2>The real-hardware side</h2>
+<ul>
+  <li><strong>SO-100 6-DOF arm</strong> (2025): 100+ teleoperated episodes on the physical arm, graded frame by frame against criteria I wrote; ACT + SmolVLA policy; failures traced from rollout video. <a href="/blog/so100-rubric">Write-up</a>.</li>
+  <li><strong>Autonomous wheelchair</strong> (2023): stereo-depth obstacle detection and multi-level indoor navigation; funded by Harvard Medical School Innovation Challenges; Judge's Choice, e-Yantra National Finals (top 10 of 299).</li>
+  <li><strong>Mixed robot fleet</strong> (2025): Open-RMF + VDA 5050 coordination, micro-ROS and Zenoh; ~30% better task effectiveness in real-world tests.</li>
+  <li><strong>Magnetic imaging sensor</strong> (2024, West Pomeranian University of Technology): separated real defect signatures from noise across repeated scans, the same discipline as fitting a model to noisy measurements.</li>
+</ul>
+
+<h2>Toolkit</h2>
+<p>Python · C++ · NVIDIA Isaac Sim · Isaac Lab · MuJoCo · Gazebo · Unity (basic) · URDF/xacro · SDF · MJCF · OpenUSD · ROS 2 Humble/Jazzy · MoveIt · PyTorch · MATLAB · Fusion 360 · SolidWorks · Linux · Docker · Git · Claude Code</p>
+</article>
+
+<div class="post-foot">
+  <p>Open to remote simulation, sim-to-real and robot-learning contract work, 20–30 h/week during term and full-time July–September.</p>
+  <a class="btn" href="mailto:bsurriya.work@gmail.com">bsurriya.work@gmail.com →</a>
+  <div class="more"><a href="/">← Full portfolio</a> <a href="https://github.com/Surriya1010" target="_blank" rel="noopener">GitHub ↗</a> <a href="https://www.linkedin.com/in/b-surriya/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Surriya Balachandar</span><span>Nantes, France · CET</span></div></footer>
+</body>
+</html>
