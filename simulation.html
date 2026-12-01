@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://surriya.vercel.app/sim/img/plate-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Engineering drawing of a UR10e tabletop scene, plan and side elevation, computed from the scene file">
+<meta property="og:image:alt" content="Isaac Sim render of a UR10e arm with a Robotiq gripper above three coloured cubes">
 <meta property="og:site_name" content="Surriya Balachandar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Simulation &amp; Sim-to-Real · Surriya Balachandar">
@@ -75,6 +75,22 @@
 .src li.on .ln{color:var(--lime)}
 .src-f{margin:0;padding:10px 16px;border-top:1px solid var(--line);font:11.5px var(--mono);color:#5d6673}
 @media (max-width:880px){.plate{grid-template-columns:1fr}.src{border-left:0;border-top:1px solid var(--line)}.src ol{max-height:300px}}
+/* ---------- reel: real frames */
+.reel{position:relative;left:50%;transform:translateX(-50%);width:min(1100px,calc(100vw - 32px));margin:34px 0 8px;
+  display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:10px}
+.reel figure{position:relative;margin:0;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d1014}
+.reel .big{grid-row:span 2;min-height:300px}
+.reel figure:not(.big){aspect-ratio:16/10}
+.reel img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reel figure:hover img{transform:scale(1.035)}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;color:#eef0f3;
+  background:linear-gradient(transparent,rgba(8,10,13,.88))}
+.reel figcaption b{color:var(--lime);font-weight:500}
+.reel-note{width:min(1100px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:0 0 26px;font:12px var(--mono);color:#5d6673}
+@media (max-width:760px){.reel{grid-template-columns:1fr 1fr}.reel .big{grid-column:1/-1;grid-row:auto}}
+.plate.solo{left:auto;transform:none;width:100%;grid-template-columns:1fr;margin:20px 0}
+.trio{display:grid;grid-template-columns:1.78fr 1fr;gap:10px}.trio img{aspect-ratio:auto}
+@media (max-width:640px){.trio{grid-template-columns:1fr}}
 /* ---------- evidence + simulators */
 .ev{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
 .ev td,.ev th{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
@@ -84,9 +100,6 @@
 .sims{margin:22px 0 8px;border-top:1px solid var(--line)}
 .sim{display:grid;grid-template-columns:200px 1fr;gap:6px 26px;padding:22px 0;border-bottom:1px solid var(--line)}
 .sim h3{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.01em}
-.sim .depth{display:block;margin-top:8px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.sim .depth i{display:inline-block;width:22px;height:6px;margin-right:3px;border-radius:2px;background:var(--line);vertical-align:middle}
-.sim .depth i.f{background:var(--lime)}
 .sim p{margin:0 0 8px}.sim ul{margin:0;padding-left:18px}.sim li{margin:3px 0}
 @media (max-width:640px){.sim{grid-template-columns:1fr}}
 .media{margin:22px 0 6px}
@@ -119,8 +132,113 @@
   <div class="meta"><span>Remote · 20–30 h/week</span><span>·</span><span>CET, European or US hours</span><span>·</span><span>Linux + NVIDIA RTX GPU</span></div>
 </div>
 
-<figure class="plate">
-<svg class="dwg" viewBox="0 0 690 800" role="img" aria-labelledby="dwg-t dwg-d" xmlns="http://www.w3.org/2000/svg">
+<div class="reel"><figure class="big"><img src="/sim/img/franka-envs-800.webp" srcset="/sim/img/franka-envs-800.webp 800w, /sim/img/franka-envs-1600.webp 1600w" sizes="(max-width:760px) 100vw, 730px" width="1600" height="848" alt="Isaac Lab 3.0 viewport: four Franka arms on stands in cloned environments, each with goal and end-effector frame markers" decoding="async" fetchpriority="high"><figcaption><b>ISAAC LAB 3.0</b> · 4 Franka environments · IK target tracking</figcaption></figure><figure class=""><img src="/sim/img/ur10e-render-800.webp" srcset="/sim/img/ur10e-render-800.webp 800w, /sim/img/ur10e-render-1600.webp 1600w" sizes="(max-width:760px) 50vw, 360px" width="1600" height="848" alt="Isaac Sim render of the UR10e tabletop scene with three coloured cubes and a target pad" decoding="async" loading="lazy"><figcaption><b>ISAAC SIM</b> · UR10e + Robotiq cell</figcaption></figure><figure><img src="/sim/img/libero-ketchup.webp" width="360" height="360" loading="lazy" decoding="async" alt="MuJoCo LIBERO-Object episode: Franka arm picking a ketchup bottle" style="object-position:center 40%"><figcaption><b>MUJOCO</b> · LIBERO-Object eval</figcaption></figure></div>
+<p class="reel-note">Frames from my own simulations, captured on my machine.</p>
+
+<article>
+<div class="tldr"><b>At a glance</b><ul>
+  <li><strong>Simulators:</strong> NVIDIA Isaac Sim and Isaac Lab (most of my work), MuJoCo, Gazebo with ROS 2, Unity.</li>
+  <li><strong>Robot descriptions:</strong> URDF/xacro and SDF written from scratch and edited; MuJoCo MJCF edited; OpenUSD stages composed from Python.</li>
+  <li><strong>Physics:</strong> simulation parameters tuned against observed real-robot behaviour.</li>
+  <li><strong>Real hardware behind it:</strong> a 6-DOF arm, an autonomous wheelchair, a mixed mobile-robot fleet and a magnetic imaging sensor.</li>
+</ul></div>
+
+<h2 id="footage">From my screen</h2>
+<p>Two recordings from my own machine, cropped to the simulator viewport. Nothing here is rendered for the page.</p>
+
+<figure class="media">
+  <video data-auto muted loop playsinline preload="none" poster="/sim/media/isaaclab-franka.jpg" width="960" height="510" aria-label="Isaac Lab 3.0 viewport: Franka arms on stands in cloned environments, with goal-pose and end-effector frame markers">
+    <source src="/sim/media/isaaclab-franka.webm" type="video/webm"><source src="/sim/media/isaaclab-franka.mp4" type="video/mp4">
+  </video>
+  <figcaption><span class="tag-real">SCREEN RECORDING</span><b>Isaac Lab 3.0</b>, RTX real-time renderer, PhysX. Franka arms in cloned environments; each carries a goal-pose marker and a body-pose marker, the visualisation used to check a differential-IK or operational-space controller is tracking its target. Coursework, recorded 24 Nov 2026.</figcaption>
+</figure>
+
+<figure class="media">
+  <video data-auto muted loop playsinline preload="none" poster="/sim/media/libero-object.jpg" width="1080" height="360" aria-label="Three LIBERO-Object episodes in MuJoCo: a Franka arm picks a grocery item and places it in a basket">
+    <source src="/sim/media/libero-object.mp4" type="video/mp4">
+  </video>
+  <figcaption><span class="tag-real">EVAL OUTPUT</span><b>MuJoCo · LIBERO-Object</b>. Three of the 20 evaluation episodes I ran of the published SmolVLA checkpoint: “pick up the alphabet soup / bbq sauce / milk and place it in the basket”. Raw 360 × 360 agent-view frames at 20 fps, as the evaluator wrote them.</figcaption>
+</figure>
+<div class="stat">
+  <div><b>19 / 20</b>episodes succeeded</div>
+  <div><b>76–99 %</b>95 % confidence interval</div>
+  <div><b>10.7 s</b>wall-clock per episode</div>
+</div>
+<p style="font-size:15px;color:var(--muted)">This reproduces someone else's model, not mine. Running it was the baseline check for my <a href="/blog/vla-data-errors">data-error study</a>: before corrupting any training data, confirm the evaluator gives the published number.</p>
+
+<h2 id="simulators">The simulators, one at a time</h2>
+<p>What I built in each.</p>
+<div class="sims">
+  <section class="sim">
+    <div><h3>Isaac Sim</h3></div>
+    <div>
+      <p>Where I spend most of my simulation time. I build scenes in Python against the OpenUSD API rather than in the GUI, so they diff cleanly in git.</p>
+      <ul>
+        <li>The UR10e + Robotiq 2F-85 cell featured below: stage units, physics scene, rigid bodies with mass and collision, two RGB cameras.</li>
+        <li>ROS 2 bridge through OmniGraph: <code>/joint_states</code>, <code>/clock</code>, camera images with <code>camera_info</code>, and position, velocity or effort commands on <code>/joint_command</code>.</li>
+        <li>PPO training for the Pollen Robotics Microduck on an NVIDIA L40S (NVIDIA Brev workshop).</li>
+        <li>Quest 3 hand tracking driving a small simulated robot through Meta's developer connectors (hobby project).</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sim">
+    <div><h3>Isaac Lab</h3></div>
+    <div>
+      <p>The learning layer on top of Isaac Sim: cloned environments, managers, and policies in the loop.</p>
+      <ul>
+        <li>NVIDIA GR00T N1 (2B parameters) running closed-loop on GR1-T2 humanoid tasks in Isaac Lab 3.0, through a policy server and a sim bridge I wrote. <a href="/blog/gr00t-isaac-lab">Write-up</a> · <a href="https://github.com/Surriya1010/gr00t-isaaclab" target="_blank" rel="noopener">code</a>.</li>
+        <li>Franka differential IK and operational-space control (coursework, recording above).</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sim">
+    <div><h3>MuJoCo</h3></div>
+    <div>
+      <p>Robot descriptions and policy evaluation.</p>
+      <ul>
+        <li>Edited existing MJCF robot models.</li>
+        <li>Ran the LIBERO evaluation above (robosuite on MuJoCo) as the baseline for a training-data error study.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sim">
+    <div><h3>Gazebo</h3></div>
+    <div>
+      <p>The ROS 2 side: URDF/xacro and SDF robot descriptions, including ones I wrote from scratch.</p>
+    </div>
+  </section>
+  <section class="sim">
+    <div><h3>Unity</h3></div>
+    <div><p>A digital-twin asset project.</p></div>
+  </section>
+</div>
+
+<h2>What I can show you</h2>
+<div class="tbl-wrap"><table class="ev">
+<thead><tr><th scope="col">Capability</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><td>Scene building in Isaac Sim</td><td>UR10e + Robotiq 2F-85 tabletop scene, composed through the OpenUSD Python API (featured below)</td></tr>
+<tr><td>Sensor simulation</td><td>Front and wrist RGB cameras with set pose and focal length, streamed to ROS 2 with <code>camera_info</code></td></tr>
+<tr><td>Robot modelling</td><td>URDF/xacro and SDF (written and edited), MJCF (edited): links, joints, limits, inertial and collision properties</td></tr>
+<tr><td>Physics calibration</td><td>Simulation physics tuned to match a real robot's behaviour</td></tr>
+<tr><td>Closed-loop evaluation</td><td>GR00T N1 on GR1-T2 in Isaac Lab 3.0; SmolVLA on LIBERO-Object in MuJoCo (19 / 20)</td></tr>
+<tr><td>RL in simulation</td><td>PPO for the Pollen Robotics Microduck in Isaac Sim on an NVIDIA L40S</td></tr>
+<tr><td>Control</td><td>P, PI and lag compensator design (plots below); Franka differential IK and operational-space control in Isaac Lab</td></tr>
+<tr><td>Real-world testing</td><td>Accept/reject criteria for 100+ real SO-100 episodes; fleet coordination tested on hardware (~30% task-effectiveness gain)</td></tr>
+</tbody></table></div>
+
+<h2 id="control">Controllers, before the simulator</h2>
+<p>A simulated robot is only as good as the loop that drives it. These are my own design plots from a controller study: seven candidates (three proportional gains, two PI, two lag) checked against a resonance-peak limit of 2.3 dB, first in the frequency domain, then as closed-loop step responses.</p>
+<figure class="media">
+  <div class="pair">
+    <img src="/sim/media/nichols.webp" width="1202" height="558" loading="lazy" decoding="async" alt="Nichols plot of the open loop for seven controller candidates, with the 2.3 dB M-circle marked">
+    <img src="/sim/media/step-response.webp" width="1202" height="558" loading="lazy" decoding="async" alt="Closed-loop step responses for P, PI and lag controllers, showing overshoot and steady-state error">
+  </div>
+  <figcaption><span class="tag-real">MY PLOTS</span>Top: Nichols chart of the loop, with the 2.3 dB contour each design is tuned to touch. Bottom: what that buys in time: P alone leaves a steady-state error of about 15 %, the PI and lag designs pull the output back towards 1.0 at the cost of more overshoot.</figcaption>
+</figure>
+
+<h2>Featured: UR10e + Robotiq 2F-85 scene with a ROS 2 bridge</h2>
+<p>A tabletop manipulation cell in Isaac Sim, built in Python against the OpenUSD API rather than clicked together in the GUI, so it is reproducible and diff-able.</p>
+<figure class="media"><img src="/sim/img/ur10e-render-800.webp" srcset="/sim/img/ur10e-render-800.webp 800w, /sim/img/ur10e-render-1600.webp 1600w" sizes="(max-width: 740px) 100vw, 692px" width="1600" height="900" loading="lazy" decoding="async" alt="Isaac Sim render of the UR10e and Robotiq 2F-85 tabletop scene"><figcaption><span class="tag-real">ISAAC SIM RENDER</span>The scene as the simulator draws it: same script, rendered headless on my RTX laptop, arm posed above the cubes for the capture.</figcaption></figure><figure class="media"><div class="trio"><img src="/sim/img/ur10e-gripper-800.webp" srcset="/sim/img/ur10e-gripper-800.webp 800w, /sim/img/ur10e-gripper-1600.webp 1600w" sizes="(max-width: 740px) 100vw, 440px" width="1600" height="900" loading="lazy" decoding="async" alt="Close-up render of the Robotiq 2F-85 gripper above the three cubes"><img src="/sim/img/ur10e-frontcam.webp" width="512" height="512" loading="lazy" decoding="async" alt="The scene seen from the simulated front camera"></div><figcaption><span class="tag-real">ISAAC SIM RENDER</span>Left: the Robotiq 2F-85 over the 5 cm cubes. Right: the same scene through the simulated front camera, the view its ROS 2 topic carries (rendered here at 512 × 512; the topic runs at 256 × 256).</figcaption></figure><figure class="plate solo"><svg class="dwg" viewBox="0 0 690 800" role="img" aria-labelledby="dwg-t dwg-d" xmlns="http://www.w3.org/2000/svg">
 <title id="dwg-t">Plan and side elevation of the UR10e tabletop scene</title>
 <desc id="dwg-d">Drawn from the values in ur10e_scene.py: a 1.60 by 1.20 metre table, three 5 cm cubes, a 20 cm target pad, and a front camera 1.75 m out and 0.75 m up with a 60.4 degree field of view.</desc>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5L10 5L0 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hl"/></pattern><clipPath id="planclip"><rect x="30" y="40" width="640" height="320"/></clipPath><clipPath id="elclip"><rect x="30" y="466" width="640" height="265"/></clipPath></defs>
@@ -185,115 +303,7 @@
 <text x="605.0" y="612.2" transform="rotate(-90 605.0 612.2)" text-anchor="middle">0.75</text></g>
 <g class="part" data-l="66" tabindex="0"><line class="g" x1="668" y1="560" x2="668" y2="600" marker-end="url(#ar)"/><text class="lbl" x="662" y="552" text-anchor="middle">g 9.81</text></g>
 <g class="strip"><line x1="30" y1="766" x2="670" y2="766"/><text x="30" y="786">UNITS m · 250 px = 1 m · SOURCE ur10e_scene.py · dt 1/60 s</text></g>
-</svg>
-<div class="src"><div class="src-h"><span>ur10e_scene.py</span><span>verbatim · 12 of 211 lines</span></div><ol><li data-l="37" tabindex="0"><span class="ln">37</span><code>stage_utils.set_stage_units(meters_per_unit=1.0)</code></li><li data-l="66" tabindex="0"><span class="ln">66</span><code>UsdPhysics.Scene.Define(stage, &quot;/World/physicsScene&quot;).CreateGravityMagnitudeAttr(9.81)</code></li><li data-l="70" tabindex="0"><span class="ln">70</span><code>box(&quot;…/Floor&quot;, (6, 6, 0.02), (0, 0, -0.80), (0.35, 0.36, 0.38))</code></li><li data-l="71" tabindex="0"><span class="ln">71</span><code>box(&quot;…/Table&quot;, (1.6, 1.2, 0.04), (0.55, 0, -0.02), (0.62, 0.52, 0.42))</code></li><li data-l="73" tabindex="0"><span class="ln">73</span><code>box(&quot;…/Objects/red_cube&quot;, (0.05, 0.05, 0.05), (0.70, -0.20, 0.03), (0.8, 0.15, 0.15), dynamic=True)</code></li><li data-l="74" tabindex="0"><span class="ln">74</span><code>box(&quot;…/Objects/green_cube&quot;, (0.05, 0.05, 0.05), (0.75, 0.05, 0.03), (0.15, 0.7, 0.2), dynamic=True)</code></li><li data-l="75" tabindex="0"><span class="ln">75</span><code>box(&quot;…/Objects/blue_cube&quot;, (0.05, 0.05, 0.05), (0.65, 0.25, 0.03), (0.15, 0.3, 0.85), dynamic=True)</code></li><li data-l="77" tabindex="0"><span class="ln">77</span><code>box(&quot;…/Bin&quot;, (0.20, 0.20, 0.005), (0.45, 0.45, 0.003), (0.9, 0.8, 0.2))</code></li><li data-l="115" tabindex="0"><span class="ln">115</span><code>cam.GetHorizontalApertureAttr().Set(20.955)</code></li><li data-l="124" tabindex="0"><span class="ln">124</span><code>FRONT_CAM = camera(&quot;/World/FrontCamera&quot;, (1.75, 0.0, 0.75), (0.6, 0.05, 0.0))</code></li><li data-l="187" tabindex="0"><span class="ln">187</span><code>(f&quot;{rp}.inputs:width&quot;, 256), (f&quot;{rp}.inputs:height&quot;, 256),</code></li><li data-l="199" tabindex="0"><span class="ln">199</span><code>SimulationManager.setup_simulation(dt=1.0 / 60.0)</code></li></ol><p class="src-f">Point at a part of the drawing, or a line here, to see its pair.</p></div>
-<figcaption>Every mark above is computed from the scene file: positions, sizes and the camera’s 60.4° field of view from its 18 mm focal length and 20.955 mm aperture. The robot itself is NVIDIA’s stock UR10e asset, drawn only as its base.</figcaption>
-</figure>
-
-<article>
-<div class="tldr"><b>At a glance</b><ul>
-  <li><strong>Simulators:</strong> NVIDIA Isaac Sim and Isaac Lab (most of my work), MuJoCo, Gazebo with ROS 2, Unity (basic).</li>
-  <li><strong>Robot descriptions:</strong> URDF/xacro and SDF written from scratch and edited; MuJoCo MJCF edited; OpenUSD stages composed from Python.</li>
-  <li><strong>Physics:</strong> simulation parameters tuned against observed real-robot behaviour.</li>
-  <li><strong>Real hardware behind it:</strong> a 6-DOF arm, an autonomous wheelchair, a mixed mobile-robot fleet and a magnetic imaging sensor.</li>
-</ul></div>
-
-<h2 id="footage">From my screen</h2>
-<p>Two recordings from my own machine, cropped to the simulator viewport. Nothing here is rendered for the page.</p>
-
-<figure class="media">
-  <video data-auto muted loop playsinline preload="none" poster="/sim/media/isaaclab-franka.jpg" width="960" height="510" aria-label="Isaac Lab 3.0 viewport: Franka arms on stands in cloned environments, with goal-pose and end-effector frame markers">
-    <source src="/sim/media/isaaclab-franka.webm" type="video/webm"><source src="/sim/media/isaaclab-franka.mp4" type="video/mp4">
-  </video>
-  <figcaption><span class="tag-real">SCREEN RECORDING</span><b>Isaac Lab 3.0</b>, RTX real-time renderer, PhysX. Franka arms in cloned environments; each carries a goal-pose marker and a body-pose marker, the visualisation used to check a differential-IK or operational-space controller is tracking its target. Coursework, recorded 24 Nov 2026.</figcaption>
-</figure>
-
-<figure class="media">
-  <video data-auto muted loop playsinline preload="none" poster="/sim/media/libero-object.jpg" width="1080" height="360" aria-label="Three LIBERO-Object episodes in MuJoCo: a Franka arm picks a grocery item and places it in a basket">
-    <source src="/sim/media/libero-object.mp4" type="video/mp4">
-  </video>
-  <figcaption><span class="tag-real">EVAL OUTPUT</span><b>MuJoCo · LIBERO-Object</b>. Three of the 20 evaluation episodes I ran of the published SmolVLA checkpoint: “pick up the alphabet soup / bbq sauce / milk and place it in the basket”. Raw 360 × 360 agent-view frames at 20 fps, as the evaluator wrote them.</figcaption>
-</figure>
-<div class="stat">
-  <div><b>19 / 20</b>episodes succeeded</div>
-  <div><b>76–99 %</b>95 % confidence interval</div>
-  <div><b>10.7 s</b>wall-clock per episode</div>
-</div>
-<p style="font-size:15px;color:var(--muted)">This reproduces someone else's model, not mine. Running it was the baseline check for my <a href="/blog/vla-data-errors">data-error study</a>: before corrupting any training data, confirm the evaluator gives the published number.</p>
-
-<h2 id="simulators">The simulators, one at a time</h2>
-<p>How deep I have gone in each, and what I built there. The bar is my own estimate of depth, not a certificate.</p>
-<div class="sims">
-  <section class="sim">
-    <div><h3>Isaac Sim</h3><span class="depth" aria-label="depth 4 of 4"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-    <div>
-      <p>Where I spend most of my simulation time. I build scenes in Python against the OpenUSD API rather than in the GUI, so they diff cleanly in git.</p>
-      <ul>
-        <li>The UR10e + Robotiq 2F-85 cell drawn above: stage units, physics scene, rigid bodies with mass and collision, two RGB cameras.</li>
-        <li>ROS 2 bridge through OmniGraph: <code>/joint_states</code>, <code>/clock</code>, camera images with <code>camera_info</code>, and position, velocity or effort commands on <code>/joint_command</code>.</li>
-        <li>PPO training for the Pollen Robotics Microduck on an NVIDIA L40S (NVIDIA Brev workshop).</li>
-        <li>Quest 3 hand tracking driving a small simulated robot through Meta's developer connectors (hobby project).</li>
-      </ul>
-    </div>
-  </section>
-  <section class="sim">
-    <div><h3>Isaac Lab</h3><span class="depth" aria-label="depth 3 of 4"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-    <div>
-      <p>The learning layer on top of Isaac Sim: cloned environments, managers, and policies in the loop.</p>
-      <ul>
-        <li>NVIDIA GR00T N1 (2B parameters) running closed-loop on GR1-T2 humanoid tasks in Isaac Lab 3.0, through a policy server and a sim bridge I wrote. <a href="/blog/gr00t-isaac-lab">Write-up</a> · <a href="https://github.com/Surriya1010/gr00t-isaaclab" target="_blank" rel="noopener">code</a>.</li>
-        <li>Franka differential IK and operational-space control (coursework, recording above).</li>
-      </ul>
-      <figure class="media"><img src="/sim/img/envs-800.webp" srcset="/sim/img/envs-800.webp 800w, /sim/img/envs-1600.webp 1600w" sizes="(max-width: 740px) 100vw, 692px" width="1600" height="900" loading="lazy" decoding="async" alt="AI-generated illustration: two dozen identical robot arms at identical tables, each in a slightly different pose, as in parallel simulation"><figcaption><span class="tag-ill">AI-GENERATED ILLUSTRATION</span>The idea behind cloned environments: the same robot, many copies, each trying something slightly different in the same step. The real recording above shows four.</figcaption></figure>
-    </div>
-  </section>
-  <section class="sim">
-    <div><h3>MuJoCo</h3><span class="depth" aria-label="depth 2 of 4"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
-    <div>
-      <p>Robot descriptions and policy evaluation.</p>
-      <ul>
-        <li>Edited existing MJCF robot models.</li>
-        <li>Ran the LIBERO evaluation above (robosuite on MuJoCo) as the baseline for a training-data error study.</li>
-      </ul>
-    </div>
-  </section>
-  <section class="sim">
-    <div><h3>Gazebo</h3><span class="depth" aria-label="depth 2 of 4"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
-    <div>
-      <p>The ROS 2 side: URDF/xacro and SDF robot descriptions, including ones I wrote from scratch.</p>
-    </div>
-  </section>
-  <section class="sim">
-    <div><h3>Unity</h3><span class="depth" aria-label="depth 1 of 4"><i class="f"></i><i></i><i></i><i></i></span></div>
-    <div><p>Basic. Used for a digital-twin asset project; I would not take a Unity-first role without ramp-up time.</p></div>
-  </section>
-</div>
-
-<h2>What I can show you</h2>
-<div class="tbl-wrap"><table class="ev">
-<thead><tr><th scope="col">Capability</th><th scope="col">Evidence</th></tr></thead><tbody>
-<tr><td>Scene building in Isaac Sim</td><td>UR10e + Robotiq 2F-85 tabletop scene, composed through the OpenUSD Python API (drawing above)</td></tr>
-<tr><td>Sensor simulation</td><td>Front and wrist RGB cameras with set pose and focal length, streamed to ROS 2 with <code>camera_info</code></td></tr>
-<tr><td>Robot modelling</td><td>URDF/xacro and SDF (written and edited), MJCF (edited): links, joints, limits, inertial and collision properties</td></tr>
-<tr><td>Physics calibration</td><td>Simulation physics tuned to match a real robot's behaviour</td></tr>
-<tr><td>Closed-loop evaluation</td><td>GR00T N1 on GR1-T2 in Isaac Lab 3.0; SmolVLA on LIBERO-Object in MuJoCo (19 / 20)</td></tr>
-<tr><td>RL in simulation</td><td>PPO for the Pollen Robotics Microduck in Isaac Sim on an NVIDIA L40S</td></tr>
-<tr><td>Control</td><td>P, PI and lag compensator design (plots below); Franka differential IK and operational-space control in Isaac Lab</td></tr>
-<tr><td>Real-world testing</td><td>Accept/reject criteria for 100+ real SO-100 episodes; fleet coordination tested on hardware (~30% task-effectiveness gain)</td></tr>
-</tbody></table></div>
-
-<h2 id="control">Controllers, before the simulator</h2>
-<p>A simulated robot is only as good as the loop that drives it. These are my own design plots from a controller study: seven candidates (three proportional gains, two PI, two lag) checked against a resonance-peak limit of 2.3 dB, first in the frequency domain, then as closed-loop step responses.</p>
-<figure class="media">
-  <div class="pair">
-    <img src="/sim/media/nichols.webp" width="1202" height="558" loading="lazy" decoding="async" alt="Nichols plot of the open loop for seven controller candidates, with the 2.3 dB M-circle marked">
-    <img src="/sim/media/step-response.webp" width="1202" height="558" loading="lazy" decoding="async" alt="Closed-loop step responses for P, PI and lag controllers, showing overshoot and steady-state error">
-  </div>
-  <figcaption><span class="tag-real">MY PLOTS</span>Left: Nichols chart of the loop, with the 2.3 dB contour each design is tuned to touch. Right: what that buys in time: P alone leaves a steady-state error of about 15 %, the PI and lag designs pull the output back towards 1.0 at the cost of more overshoot.</figcaption>
-</figure>
-
-<h2>Featured: UR10e + Robotiq 2F-85 scene with a ROS 2 bridge</h2>
-<p>A tabletop manipulation cell in Isaac Sim, built in Python against the OpenUSD API rather than clicked together in the GUI, so it is reproducible and diff-able.</p>
+</svg><figcaption>Layout computed from the scene file: positions, sizes, and the front camera’s 60.4° field of view from its 18 mm focal length and 20.955 mm aperture. The robot is NVIDIA’s stock UR10e asset, drawn only as its base.</figcaption></figure>
 <ul>
   <li><strong>Units first.</strong> The stage is set to metres before anything is added. A cm/m mismatch (<code>metersPerUnit</code>) is the most common way a simulated robot silently goes wrong.</li>
   <li><strong>Physics on purpose.</strong> A physics scene with explicit gravity; each object gets a rigid body, collision geometry and an assigned mass, rather than relying on defaults.</li>
@@ -310,7 +320,6 @@ def box(path, size, pos, color, dynamic=False, mass=0.1):
         UsdPhysics.MassAPI.Apply(cube.GetPrim()).GetMassAttr().Set(mass)</code></pre>
 
 <h2 id="method">How I check a simulation against reality</h2>
-<figure class="media"><img src="/sim/img/gap-800.webp" srcset="/sim/img/gap-800.webp 800w, /sim/img/gap-1600.webp 1600w" sizes="(max-width: 740px) 100vw, 692px" width="1600" height="900" loading="lazy" decoding="async" alt="AI-generated illustration: a real collaborative robot arm with a cyan wireframe twin lagging a few centimetres behind it"><figcaption><span class="tag-ill">AI-GENERATED ILLUSTRATION</span>Not a photo of my work. The thing every step below is trying to shrink: the simulated twin (wireframe) and the real arm, given the same command, ending up in different places.</figcaption></figure>
 <ol class="steps">
   <li><strong>Units, frames and scale.</strong> Confirm metres, axis convention and origins before tuning anything else.</li>
   <li><strong>Geometry and inertia.</strong> Mass and inertia from measurement or CAD; a simple collision shape kept separate from the visual mesh.</li>
@@ -329,7 +338,7 @@ def box(path, size, pos, color, dynamic=False, mass=0.1):
 </ul>
 
 <h2>Toolkit</h2>
-<p>Python · C++ · NVIDIA Isaac Sim · Isaac Lab · MuJoCo · Gazebo · Unity (basic) · URDF/xacro · SDF · MJCF · OpenUSD · ROS 2 Humble/Jazzy · MoveIt · PyTorch · MATLAB · Fusion 360 · SolidWorks · Linux · Docker · Git · Claude Code</p>
+<p>Python · C++ · NVIDIA Isaac Sim · Isaac Lab · MuJoCo · Gazebo · Unity · URDF/xacro · SDF · MJCF · OpenUSD · ROS 2 Humble/Jazzy · MoveIt · PyTorch · MATLAB · Fusion 360 · SolidWorks · Linux · Docker · Git · Claude Code</p>
 </article>
 
 <div class="post-foot">
